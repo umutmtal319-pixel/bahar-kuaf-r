@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Randevu Al | Bahar Güzellik Salonu</title>
+    <link rel="stylesheet" href="kadınkuaförü.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">BAHAR GÜZELLİK SALONU</div>
+        <ul>
+            <li><a href="index.html" class="nav-btn">Ana Sayfa</a></li>
+            <li><a href="hizmetlerimiz.html" class="nav-btn">Hizmetler</a></li>
+            <li><a href="galeri.html" class="nav-btn">Galeri</a></li>
+            <li><a href="randevu.html" class="nav-btn active">Randevu Al</a></li>
+            <li><a href="iletisim.html" class="nav-btn">İletişim</a></li>
+        </ul>
+    </nav>
+
+    <section id="randevu" class="appointment-section animate-fade-in">
+        <div class="appointment-container animate-slide-up delay-100">
+            <h2>Hızlı Randevu</h2>
+            <form id="appointmentForm">
+                <input type="text" placeholder="Adınız Soyadınız" required>
+                <input type="tel" placeholder="Telefon Numaranız" required>
+                <div class="services-selection-box">
+                    <label class="title">Hizmetleri Seçiniz:</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-item"><div><input type="checkbox" class="hizmet-check" data-price="950"> Saç Kesimi</div> <span class="item-price">950 TL</span></label>
+                        <label class="checkbox-item"><div><input type="checkbox" class="hizmet-check" data-price="1200"> Boya & Balayaj</div> <span class="item-price">1200 TL</span></label>
+                        <label class="checkbox-item"><div><input type="checkbox" class="hizmet-check" data-price="8500"> Özel Gün Saçı</div> <span class="item-price">8500 TL</span></label>
+                        <label class="checkbox-item"><div><input type="checkbox" class="hizmet-check" data-price="300"> Bıyık Alımı</div> <span class="item-price">300 TL</span></label>
+                        <label class="checkbox-item"><div><input type="checkbox" class="hizmet-check" data-price="450"> Kaş Alımı</div> <span class="item-price">450 TL</span></label>
+                        <label class="checkbox-item"><div><input type="checkbox" class="hizmet-check" data-price="4500"> Dudak Dolgusu</div> <span class="item-price">4500 TL</span></label>
+                        <label class="checkbox-item"><div><input type="checkbox" class="hizmet-check" data-price="1300"> Manikür & Pedikür</div> <span class="item-price">1300 TL</span></label>
+                        <label class="checkbox-item"><div><input type="checkbox" class="hizmet-check" data-price="2100"> Protez Tırnak</div> <span class="item-price">2100 TL</span></label>
+                        <label class="checkbox-item"><div><input type="checkbox" class="hizmet-check" data-price="5500"> Epilasyon</div> <span class="item-price">5500 TL</span></label>
+                        <label class="checkbox-item"><div><input type="checkbox" class="hizmet-check" data-price="1200"> Saç Ekimi</div> <span class="item-price">1200 TL</span></label>
+                    </div>
+                </div>
+                <div class="total-price-box">
+                    Toplam Tutar: <span id="totalDisplay">0</span> TL
+                </div>
+                <input type="datetime-local" required>
+                <button type="submit" class="submit-btn">Randevuyu Onayla</button>
+                <div id="randevuMesaj" class="success-msg" style="display:none;"> ✅ Randevunuz başarıyla oluşturuldu! </div>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Bahar Güzellik Salonu. Tüm Hakları Saklıdır.</p>
+    </footer>
+
+    <script>
+        const checkboxes = document.querySelectorAll('.hizmet-check');
+        const totalDisplay = document.getElementById('totalDisplay');
+        const appointmentForm = document.getElementById('appointmentForm');
+        const randevuMesaj = document.getElementById('randevuMesaj');
+
+        // Toplam Fiyat Hesaplama Fonksiyonu
+        checkboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', () => {
+                let total = 0;
+                checkboxes.forEach(item => {
+                    if (item.checked) {
+                        total += parseInt(item.getAttribute('data-price'));
+                    }
+                });
+                totalDisplay.textContent = total;
+            });
+        });
+
+        // Form Onaylama ve Başarı Mesajı Yönetimi
+        appointmentForm.addEventListener('submit', (e) => {
+            e.preventDefault(); // Sayfa yenilenmesini durdurur
+            
+            // Başarı mesajını gösterir
+            randevuMesaj.style.display = 'block';
+            
+            // Formu sıfırlar ve fiyatı 0 yapar
+            appointmentForm.reset();
+            totalDisplay.textContent = '0';
+            
+            // 5 saniye sonra başarı kutusunu gizler
+            setTimeout(() => {
+                randevuMesaj.style.display = 'none';
+            }, 5000);
+        });
+    </script>
+</body>
+</html>

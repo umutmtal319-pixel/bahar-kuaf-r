@@ -1,0 +1,519 @@
+/* ==========================================
+   1. GENEL AYARLAR & SIFIRLAMA
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #121212; /* Dark Premium Background */
+    color: #e0e0e0; /* Light Gray Text */
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Yüksek Kalite Vurgu Rengi: Rose Gold / Altın */
+:root {
+    --primary-gold: #d4af37; /* Classic Gold */
+    --primary-gold-hover: #b5952f;
+    --dark-surface: #1e1e1e;
+    --dark-surface-2: #2a2a2a;
+}
+
+/* ==========================================
+   2. ANİMASYONLAR (KEYFRAMES)
+   ========================================== */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-50px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+    from { opacity: 0; transform: translateX(50px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.animate-fade-in {
+    animation: fadeIn 1s ease-out forwards;
+}
+
+.animate-slide-up {
+    opacity: 0;
+    animation: slideUp 1s ease-out forwards;
+}
+
+.animate-slide-in-left {
+    opacity: 0;
+    animation: slideInLeft 1s ease-out forwards;
+}
+
+.animate-slide-in-right {
+    opacity: 0;
+    animation: slideInRight 1s ease-out forwards;
+}
+
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+
+/* ==========================================
+   3. MENÜ (NAVBAR) TASARIMI
+   ========================================== */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background-color: rgba(18, 18, 18, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    animation: fadeIn 1s ease-out;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--primary-gold);
+    text-transform: uppercase;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-btn {
+    text-decoration: none;
+    color: #e0e0e0;
+    font-weight: 400;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    position: relative;
+    padding-bottom: 5px;
+}
+
+.nav-btn::after {
+    content: '';
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--primary-gold);
+    transition: width 0.3s ease;
+}
+
+.nav-btn:hover::after, .nav-btn.active::after {
+    width: 100%;
+}
+
+.nav-btn:hover, .nav-btn.active {
+    color: var(--primary-gold);
+}
+
+/* ==========================================
+   4. ANA SAYFA (HERO) ALANI
+   ========================================== */
+.hero {
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: radial-gradient(circle at center, #2a2a2a 0%, #121212 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: url('https://images.unsplash.com/photo-1562322140-8baeececf3df?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+    opacity: 0.15;
+    z-index: 0;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    padding: 0 20px;
+}
+
+.hero-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 60px;
+    margin-bottom: 20px;
+    color: #fff;
+    text-shadow: 2px 4px 10px rgba(0,0,0,0.5);
+}
+
+.hero-content p {
+    font-size: 20px;
+    margin-bottom: 35px;
+    color: #ccc;
+    font-weight: 300;
+}
+
+.main-btn {
+    display: inline-block;
+    padding: 15px 40px;
+    background-color: var(--primary-gold);
+    color: #121212;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 16px;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.main-btn:hover {
+    background-color: var(--primary-gold-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+}
+
+/* ==========================================
+   5. HİZMETLERİMİZ BÖLÜMÜ
+   ========================================== */
+.services {
+    padding: 80px 8%;
+    text-align: center;
+    background-color: #181818;
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    margin-bottom: 50px;
+    color: #fff;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 2px;
+    background-color: var(--primary-gold);
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.service-card {
+    background: var(--dark-surface);
+    padding: 40px 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(212, 175, 55, 0.5);
+    box-shadow: 0 15px 40px rgba(212, 175, 55, 0.15);
+}
+
+.service-card.highlight {
+    border: 1px solid var(--primary-gold);
+    background: linear-gradient(145deg, var(--dark-surface), var(--dark-surface-2));
+}
+
+.service-card h3 {
+    font-size: 22px;
+    margin-bottom: 15px;
+    color: #fff;
+    font-family: 'Playfair Display', serif;
+}
+
+.service-card p {
+    color: #aaa;
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+.price {
+    display: inline-block;
+    font-weight: 600;
+    color: var(--primary-gold);
+    font-size: 20px;
+    padding: 5px 15px;
+    border: 1px solid var(--primary-gold);
+    border-radius: 20px;
+}
+
+/* ==========================================
+   6. GALERİ BÖLÜMÜ
+   ========================================== */
+.gallery {
+    padding: 80px 8%;
+    background-color: #121212;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.gallery-item {
+    overflow: hidden;
+    border-radius: 12px;
+    height: 300px;
+    position: relative;
+    cursor: pointer;
+}
+
+.gallery-item::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.3);
+    transition: background 0.3s ease;
+}
+
+.gallery-item:hover::after {
+    background: rgba(0,0,0,0);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.08);
+}
+
+/* ==========================================
+   7. RANDEVU BÖLÜMÜ
+   ========================================== */
+.appointment-section {
+    padding: 80px 8%;
+    display: flex;
+    justify-content: center;
+    background-color: #181818;
+}
+
+.appointment-container {
+    background: var(--dark-surface);
+    padding: 50px;
+    border-radius: 16px;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.5);
+    width: 100%;
+    max-width: 650px;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+.appointment-container h2 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 30px;
+    text-align: center;
+    color: #fff;
+    font-size: 32px;
+}
+
+#appointmentForm input[type="text"],
+#appointmentForm input[type="tel"],
+#appointmentForm input[type="datetime-local"] {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 25px;
+    background-color: #121212;
+    border: 1px solid #333;
+    color: #fff;
+    border-radius: 8px;
+    font-family: inherit;
+    transition: border-color 0.3s ease;
+}
+
+#appointmentForm input:focus {
+    outline: none;
+    border-color: var(--primary-gold);
+}
+
+/* Chrome, Safari, Edge, Opera datetime-local icon renkleri */
+::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+}
+
+.services-selection-box {
+    margin-bottom: 25px;
+}
+
+.services-selection-box .title {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 12px;
+    color: #fff;
+}
+
+.checkbox-group {
+    max-height: 220px;
+    overflow-y: auto;
+    border: 1px solid #333;
+    padding: 15px;
+    border-radius: 8px;
+    background-color: #121212;
+}
+
+.checkbox-group::-webkit-scrollbar {
+    width: 8px;
+}
+.checkbox-group::-webkit-scrollbar-track {
+    background: #121212; 
+}
+.checkbox-group::-webkit-scrollbar-thumb {
+    background: #333; 
+    border-radius: 4px;
+}
+
+.checkbox-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #2a2a2a;
+    cursor: pointer;
+    color: #ccc;
+    transition: color 0.3s ease;
+}
+
+.checkbox-item:hover {
+    color: var(--primary-gold);
+}
+
+.checkbox-item:last-child {
+    border-bottom: none;
+}
+
+.total-price-box {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 25px;
+    text-align: right;
+    color: var(--primary-gold);
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 16px;
+    background-color: var(--primary-gold);
+    color: #121212;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.submit-btn:hover {
+    background-color: var(--primary-gold-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+}
+
+.success-msg {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: rgba(19, 115, 51, 0.1);
+    color: #4caf50;
+    border: 1px solid #4caf50;
+    border-radius: 8px;
+    text-align: center;
+    animation: fadeIn 0.5s ease;
+}
+
+/* ==========================================
+   8. İLETİŞİM BÖLÜMÜ
+   ========================================== */
+.contact-section {
+    padding: 80px 8%;
+    text-align: center;
+    background-color: #121212;
+}
+
+.contact-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: var(--dark-surface);
+    padding: 50px;
+    border-radius: 16px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+.contact-info {
+    margin-top: 30px;
+    text-align: left;
+    display: inline-block;
+}
+
+.contact-info p {
+    margin-bottom: 20px;
+    font-size: 18px;
+    color: #ccc;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.contact-info p strong {
+    color: var(--primary-gold);
+    min-width: 80px;
+}
+
+/* ==========================================
+   9. FOOTER (ALT BİLGİ)
+   ========================================== */
+footer {
+    text-align: center;
+    padding: 30px;
+    background-color: #0a0a0a;
+    color: #666;
+    font-size: 15px;
+    border-top: 1px solid #1a1a1a;
+}
+
+footer p {
+    margin: 0;
+}
